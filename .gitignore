@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# 代码编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志
+*.log
+
+# 系统文件
+Thumbs.db

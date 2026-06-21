@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菜品发明专家 — AI 厨房创意官 v2.0</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <h1>菜品发明专家 <span class="version-badge">v2.0</span></h1>
+  <p class="tagline">打开冰箱，选食材，AI 帮你发明今晚的一道惊喜菜</p>
+</header>
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="pantry">食材库</button>
+  <button class="tab-btn" data-tab="invent">AI 发明</button>
+  <button class="tab-btn" data-tab="saved">我的菜谱本</button>
+</nav>
+<section id="pantry" class="section active">
+  <div class="quick-combo" id="quickCombo">
+    <div class="quick-combo-label">快速组合</div>
+    <div class="quick-combo-grid">
+      <button class="combo-card" data-combo="protein">
+        <span class="combo-icon">🥩</span>
+        <span class="combo-title">蛋白为主</span>
+        <span class="combo-desc">高蛋白 + 蔬菜 + 调味</span>
+      </button>
+      <button class="combo-card" data-combo="fiber">
+        <span class="combo-icon">🥦</span>
+        <span class="combo-title">纤维为主</span>
+        <span class="combo-desc">蔬菜 + 菌菇 + 坚果</span>
+      </button>
+      <button class="combo-card" data-combo="carb">
+        <span class="combo-icon">🌾</span>
+        <span class="combo-title">碳水为主</span>
+        <span class="combo-desc">谷物 + 豆类 + 蔬菜</span>
+      </button>
+    </div>
+  </div>
+  <div class="cat-filters" id="catFilters"></div>
+  <div class="ing-grid" id="ingGrid"></div>
+  <div class="pantry-bar" id="pantryBar">
+    <div class="pantry-bar-left">
+      <span class="pantry-count" id="pantryCount">已选 <strong>0</strong> / 6 种</span>
+      <span class="pantry-hint" id="pantryHint">点选食材，至少选 2 种即可开始发明</span>
+    </div>
+    <div class="pantry-bar-right">
+      <div class="random-group">
+        <span class="random-label">随机挑选</span>
+        <button class="btn btn-sm btn-secondary random-n-btn" data-n="3">3种</button>
+        <button class="btn btn-sm btn-secondary random-n-btn" data-n="4">4种</button>
+        <button class="btn btn-sm btn-secondary random-n-btn" data-n="5">5种</button>
+        <button class="btn btn-sm btn-secondary random-n-btn" data-n="6">6种</button>
+      </div>
+      <button class="btn btn-sm btn-primary" id="btnGoInvent" disabled>去 AI 发明 →</button>
+      <button class="btn btn-sm btn-secondary" id="btnClearPantry">清空</button>
+    </div>
+  </div>
+</section>
+<section id="invent" class="section">
+  <div class="fridge-bar">
+    <h3>我的冰箱 <span style="font-weight:400;color:var(--muted);font-size:0.78rem;">(去食材库勾选，或点此移除)</span></h3>
+    <div class="fridge-items" id="fridgeItems">
+      <span class="fridge-empty">还没选食材，去「食材库」挑几个吧</span>
+    </div>
+  </div>
+  <div class="pref-panel">
+    <h3>偏好设置</h3>
+    <div class="pref-row">
+      <label>做法模式</label>
+      <div class="mode-toggle" id="modeToggle">
+        <button class="mode-btn active" data-mode="quick">快手版 (10min)</button>
+        <button class="mode-btn" data-mode="normal">标准版 (20min)</button>
+        <button class="mode-btn" data-mode="fancy">精致版 (30min)</button>
+      </div>
+    </div>
+    <div class="pref-row">
+      <label>口味偏好 <button class="clear-chips-btn" data-target="flavors">清空</button></label>
+      <span class="pref-chip" data-pref="spicy">微辣</span>
+      <span class="pref-chip" data-pref="mild">清淡</span>
+      <span class="pref-chip" data-pref="sour">酸爽</span>
+      <span class="pref-chip" data-pref="sweet">微甜</span>
+      <span class="pref-chip" data-pref="savory">咸香</span>
+    </div>
+    <div class="pref-row">
+      <label>营养目标 <button class="clear-chips-btn" data-target="goal">清空</button></label>
+      <div class="nutri-goal-bar">
+        <span class="goal-chip" data-goal="balanced">均衡饮食</span>
+        <span class="goal-chip active" data-goal="none">不限</span>
+        <span class="goal-chip" data-goal="lowfat">低脂</span>
+        <span class="goal-chip" data-goal="highp">高蛋白</span>
+        <span class="goal-chip" data-goal="lowcarb">低碳水</span>
+      </div>
+    </div>
+  </div>
+  <div class="action-row">
+    <button class="btn btn-primary" id="btnInvent" disabled>AI 立即发明</button>
+    <button class="btn btn-secondary" id="btnRandom">冰箱救星</button>
+    <button class="btn btn-secondary" id="btnClear">清空冰箱</button>
+  </div>
+  <div id="inventResult"></div>
+</section>
+<section id="saved" class="section">
+  <div class="saved-header">
+    <h3 style="font-family:var(--font-h);font-size:0.92rem;font-weight:700">我的菜谱本</h3>
+    <button class="btn btn-sm btn-secondary" id="btnClearSaved">清空全部</button>
+  </div>
+  <div class="saved-grid" id="savedGrid"></div>
+  <div id="savedEmpty" style="text-align:center;color:var(--muted);padding:3rem 1rem;font-style:italic;">还没有收藏的菜谱，快去「AI 发明」创造第一道吧！</div>
+</section>
+</div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <span class="modal-close" id="modalClose">&times;</span>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="assets/lib/echarts.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/combo.js"></script>
+<script src="js/pantry.js"></script>
+<script src="js/invent.js"></script>
+<script src="js/render.js"></script>
+<script src="js/saved.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
